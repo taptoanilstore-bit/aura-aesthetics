@@ -1,0 +1,3194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura Aesthetics is a luxury, physician-led medical spa in Miami offering injectables, dermal fillers, and advanced skin rejuvenation.">
+  <meta name="theme-color" content="#f5f0e7">
+  <title>Aura Aesthetics | Luxury Medical Spa in Miami</title>
+  <style>
+    :root {
+      --cream: #f8f3ea;
+      --ivory: #fdfaf4;
+      --sand: #ebe0d0;
+      --champagne: #cfaf79;
+      --champagne-light: #ead7b5;
+      --gold-deep: #876535;
+      --charcoal: #292823;
+      --charcoal-soft: #393832;
+      --mast: 94px;
+      --gutter: clamp(48px, 7.8vw, 160px);
+      --ink: #2d2c28;
+      --muted: #6b675f;
+      --line: rgba(45, 44, 40, 0.16);
+      --serif: "Iowan Old Style", Baskerville, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --shadow: 0 24px 70px rgba(48, 40, 26, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    h1 em, h2 em {
+      font-weight: 400;
+    }
+
+    ::selection {
+      background: var(--champagne);
+      color: var(--charcoal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-deep);
+      outline-offset: 5px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+      padding: 12px 18px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      transform: translateY(-150%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 96px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      color: var(--gold-deep);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 1px;
+      flex: 0 0 auto;
+      background: currentColor;
+      content: "";
+    }
+
+    .eyebrow-light {
+      color: var(--champagne-light);
+    }
+
+    .section-heading {
+      margin-bottom: 0;
+      font-size: clamp(2.9rem, 5vw, 4.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading em {
+      color: var(--gold-deep);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 15px 25px;
+      border: 1px solid transparent;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.91rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.2;
+      text-align: center;
+      text-transform: none;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      transition: transform 0.3s ease;
+    }
+
+    .button:hover svg {
+      transform: translateX(4px);
+    }
+
+    .button-dark {
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .button-dark:hover {
+      background: var(--gold-deep);
+      transform: translateY(-2px);
+    }
+
+    .button-gold {
+      background: var(--champagne);
+      color: var(--charcoal);
+    }
+
+    .button-gold:hover {
+      background: var(--champagne-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border-color: rgba(45, 44, 40, 0.34);
+      background: transparent;
+      color: var(--charcoal);
+    }
+
+    .button-outline:hover {
+      border-color: var(--charcoal);
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .button-small {
+      min-height: 46px;
+      padding: 12px 23px;
+      font-size: 0.85rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(45, 44, 40, 0.45);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .text-link:hover {
+      border-color: var(--gold-deep);
+      color: var(--gold-deep);
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(91, 73, 45, 0.13);
+      background: #fcf9f2;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.is-scrolled,
+    .site-header:has(.mobile-menu.is-open) {
+      border-color: rgba(45, 44, 40, 0.09);
+      background: rgba(252, 249, 242, 0.96);
+      box-shadow: 0 8px 30px rgba(48, 40, 26, 0.05);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      width: calc(100% - 10.4vw);
+      min-height: var(--mast);
+      align-items: center;
+      gap: 24px;
+      margin-inline: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      width: 128px;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: center;
+      justify-self: start;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+
+    .brand-name {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .brand-subtitle {
+      margin: 7px 0 0 0.38em;
+      color: #574b39;
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(27px, 3.15vw, 58px);
+    }
+
+    .desktop-nav a {
+      position: relative;
+      padding: 12px 0;
+      color: #413e37;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.012em;
+    }
+
+    .desktop-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 1px;
+      background: var(--gold-deep);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    .desktop-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-cta {
+      justify-self: end;
+      gap: 16px;
+      border-color: #665e50;
+      white-space: nowrap;
+    }
+
+    .header-cta svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .header-cta:hover svg, .hero-actions .button:hover svg {
+      transform: translate(3px, -3px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 19px;
+      height: 1px;
+      margin: 5px auto;
+      background: var(--charcoal);
+      transition: transform 0.25s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 78px;
+      right: 20px;
+      left: 20px;
+      z-index: 99;
+      max-height: calc(100svh - 95px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 22px;
+      border: 1px solid rgba(140, 107, 55, 0.25);
+      background: var(--ivory);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-menu nav {
+      display: grid;
+    }
+
+    .mobile-menu nav a {
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+    }
+
+    .mobile-menu .button {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      padding: calc(var(--mast) + 42px) var(--gutter) 112px;
+      overflow: hidden;
+      background: linear-gradient(110deg, #fbf7ef 8%, #f7f0e4 47%, #ead7bf 85%);
+    }
+
+    .hero-shadow {
+      position: absolute;
+      z-index: 1;
+      bottom: -7%;
+      left: -5%;
+      width: min(52vw, 920px);
+      height: auto;
+      color: #977445;
+      opacity: 0.13;
+      filter: blur(13px);
+      pointer-events: none;
+    .comparison-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--position);
+      z-index: 3;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.92);
+      pointer-events: none;
+    }
+
+    .comparison-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--position);
+      z-index: 5;
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      background: var(--champagne);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      color: var(--charcoal);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .comparison-handle svg {
+      width: 29px;
+      height: 29px;
+    }
+
+    .comparison-range {
+      position: absolute;
+      inset: 0 auto 0 calc(5% - 8px);
+      z-index: 6;
+      width: calc(90% + 16px);
+      appearance: none;
+      -webkit-appearance: none;
+      height: 100%;
+      margin: 0;
+      cursor: ew-resize;
+      opacity: 0;
+      touch-action: pan-y;
+    }
+
+    .comparison-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 54px;
+    }
+
+    .comparison-range::-moz-range-thumb {
+      width: 16px;
+      height: 54px;
+      border: 0;
+    }
+
+    .comparison-footer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 25px;
+      margin-top: 18px;
+      color: rgba(252, 250, 245, 0.77);
+      font-size: 0.76rem;
+      line-height: 1.6;
+    }
+
+    .drag-instruction {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      color: var(--champagne-light);
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .comparison-disclaimer {
+      max-width: 320px;
+      text-align: right;
+    }
+
+    /* Reviews */
+    .reviews {
+      padding: clamp(90px, 10vw, 140px) 0;
+      background: var(--cream);
+    }
+
+    .reviews-heading-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 60px;
+    }
+
+    .rating-summary {
+      flex: 0 0 auto;
+      padding-bottom: 7px;
+      text-align: right;
+    }
+
+    .rating-summary strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .rating-summary span {
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .review-stage {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr) 140px;
+      gap: 25px;
+      align-items: center;
+      min-height: 390px;
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quote-mark {
+      align-self: start;
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: 10rem;
+      line-height: 0.85;
+    }
+
+    .review-slide {
+      max-width: 790px;
+    }
+
+    .review-slide.is-active {
+      animation: review-in 0.45s ease both;
+    }
+
+    .stars {
+      margin-bottom: 24px;
+      color: var(--gold-deep);
+      font-size: 0.88rem;
+      letter-spacing: 0.28em;
+    }
+
+    .review-slide blockquote {
+      margin: 0 0 30px;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.65rem);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-initials {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--champagne);
+      border-radius: 50%;
+      color: var(--gold-deep);
+      font-family: var(--serif);
+      font-size: 0.82rem;
+    }
+
+    .author-details strong {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .author-details span {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .circle-button {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(45, 44, 40, 0.25);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.15rem;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .circle-button:hover {
+      border-color: var(--charcoal);
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .review-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 25px;
+    }
+
+    .review-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-dot {
+      width: 28px;
+      height: 33px;
+      padding: 0;
+      border: 15px solid transparent;
+      border-inline: 0;
+      background-clip: padding-box;
+      background-color: rgba(45, 44, 40, 0.18);
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .review-dot[aria-current="true"] {
+      width: 48px;
+      background-color: var(--gold-deep);
+    }
+
+    .review-count {
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+    }
+
+    .review-count .current {
+      color: var(--charcoal);
+    }
+
+    /* Booking */
+    .booking {
+      padding: clamp(80px, 9vw, 130px) 0;
+      background: var(--sand);
+    }
+
+    .booking-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      border: 1px solid rgba(140, 107, 55, 0.2);
+      box-shadow: var(--shadow);
+    }
+
+    .booking-intro {
+      position: relative;
+      padding: clamp(42px, 5vw, 72px);
+      overflow: hidden;
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .booking-intro::after {
+      position: absolute;
+      right: -120px;
+      bottom: -140px;
+      width: 330px;
+      height: 330px;
+      border: 1px solid rgba(199, 168, 113, 0.2);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .booking-intro h2 {
+      margin-bottom: 25px;
+      font-size: clamp(2.7rem, 4.3vw, 4.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+    }
+
+    .booking-intro h2 em {
+      color: var(--champagne-light);
+    }
+
+    .booking-intro > p:not(.eyebrow) {
+      margin-bottom: 37px;
+      color: rgba(252, 250, 245, 0.65);
+      line-height: 1.85;
+    }
+
+    .contact-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 17px;
+      margin-top: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      align-items: center;
+      gap: 13px;
+      color: rgba(252, 250, 245, 0.82);
+      font-size: 0.78rem;
+    }
+
+    .contact-item svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: var(--champagne);
+    }
+
+    .booking-form-panel {
+      min-width: 0;
+      padding: clamp(38px, 5vw, 68px);
+      background: var(--ivory);
+    }
+
+    .form-header {
+      margin-bottom: 34px;
+    }
+
+    .form-header h3 {
+      margin-bottom: 9px;
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      line-height: 1.1;
+    }
+
+    .form-header p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 25px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #5d574d;
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 49px;
+      padding: 10px 2px;
+      border: 0;
+      border-bottom: 1px solid rgba(45, 44, 40, 0.25);
+      border-radius: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--charcoal);
+      min-width: 0;
+      font-size: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .field select {
+      cursor: pointer;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold-deep);
+      box-shadow: 0 1px 0 var(--gold-deep);
+    }
+
+    .field textarea::placeholder {
+      color: #969086;
+      opacity: 1;
+    }
+
+    .consent {
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.55;
+    }
+
+    .consent input {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      margin: 3px 0 0;
+      accent-color: var(--gold-deep);
+    }
+
+    .form-submit {
+      width: 100%;
+      grid-column: 1 / -1;
+      margin-top: 5px;
+    }
+
+    .form-note {
+      grid-column: 1 / -1;
+      margin: -7px 0 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-align: center;
+    }
+
+    .booking-success {
+      display: flex;
+      min-height: 500px;
+      align-items: flex-start;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .success-icon {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      margin-bottom: 27px;
+      border: 1px solid var(--champagne);
+      border-radius: 50%;
+      color: var(--gold-deep);
+      font-family: var(--serif);
+      font-size: 1.8rem;
+    }
+
+    .booking-success h3 {
+      max-width: 100%;
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
+      .brand { width: 98px; }
+      .brand-subtitle { font-size: 0.44rem; margin-top: 5px; }
+      .header-cta { min-height: 39px; padding: 10px 15px; font-size: 0.76rem; }
+      .header-cta svg { display: none; }
+      .menu-toggle { width: 36px; flex: 0 0 36px; }
+      .menu-toggle span { width: 22px; }
+      .mobile-menu { top: 72px; }
+      .hero-intro { font-size: 0.95rem; }
+      .hero-seal { width: 84px; bottom: 40px; }
+      .hero-actions .button { font-size: 0.89rem; gap: 20px; }
+      .hero-actions svg { width: 18px; height: 18px; }
+      .hero-copy .eyebrow { font-size: 0.59rem; }
+      .hero-copy .eyebrow::before { width: 26px; }
+
+      .services, .results, .reviews { padding-block: 72px; }
+      .booking { padding-block: 48px; }
+
+      .trust-bar-item {
+        min-height: 76px;
+        padding: 15px 9px;
+        font-size: 0.54rem;
+        letter-spacing: 0.09em;
+      }
+
+      .section-heading {
+        font-size: clamp(2.65rem, 13vw, 3.6rem);
+      }
+
+      .section-intro-grid {
+        margin-bottom: 42px;
+      }
+
+      .approach-list {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-list li {
+        display: grid;
+        padding: 15px 0;
+      }
+
+      .approach-list li + li {
+        border-top: 0;
+        border-left: 0;
+      }
+
+      .approach-list span {
+        margin: 0;
+      }
+
+      .compare-label {
+        top: 13px;
+        padding: 7px 9px;
+        font-size: 0.51rem;
+      }
+
+      .compare-label-before { left: 13px; }
+      .compare-label-after { right: 13px; }
+
+      .comparison-handle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .reviews-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 40px;
+      }
+
+      .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .rating-summary strong {
+        font-size: 1.8rem;
+      }
+
+      .review-stage {
+        display: block;
+        min-height: 430px;
+        padding: 34px 0;
+      }
+
+      .quote-mark {
+        height: 60px;
+        font-size: 6rem;
+      }
+
+      .review-slide blockquote {
+        font-size: 1.75rem;
+      }
+
+      .review-controls {
+        margin-top: 30px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full,
+      .consent,
+      .form-submit,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .booking-form-panel,
+      .booking-intro {
+        padding: 38px 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .footer-grid > :first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .header-inner { width: calc(100% - 26px); gap: 6px; }
+      .brand { width: 85px; }
+      .header-cta { font-size: 0.72rem; padding-inline: 11px; }
+      .hero-actions .button { padding-inline: 12px; gap: 12px; font-size: 0.84rem; }
+      .hero-copy .eyebrow { letter-spacing: 0.12em; }
+      .booking-intro, .booking-form-panel { padding-inline: 19px; }
+      .booking-intro h2 { font-size: 2.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Aesthetics home">
+        <svg class="brand-name" viewBox="0 0 142 37" aria-hidden="true">
+          <g id="auraWordmark" fill="currentColor">
+            <path d="M1 35h9v-1H6L17 6l10.5 28H23v1h13v-1h-3.4L19 1h-1.2L4.5 34H1zm8-11h17v-1.2H9z"/>
+            <path d="M35 2h14v1h-4.5v20c0 7.4 3.4 11.2 9.6 11.2 6.4 0 10-4.1 10-11.1V3h-4.5V2H70v1h-4.3v20.5c0 8.1-4.9 12.4-12.7 12.4-8.2 0-13-4.4-13-12.8V3h-5z"/>
+            <path fill-rule="evenodd" d="M74 2h14c9.4 0 14 3.2 14 8.6 0 5.2-4.5 8.2-10.2 8.9 4.2 1 6.1 3.8 8.8 8.2 3.1 5.1 4.6 6.8 8 6.5v.9c-6.1 1.5-9.1.2-12.8-6.1-3.4-5.9-5.1-9-9-9h-3.4v14H88v1H74v-1h4.6V3H74zm9.4 1.1v15.8h4.3c6.1 0 9-2.9 9-8.2 0-5.1-2.9-7.6-9.1-7.6z"/>
+            <path d="M106 35h9v-1h-4L122 6l10.5 28H128v1h13v-1h-3.4L124 1h-1.2l-13.3 33H106zm8-11h17v-1.2h-17z"/>
+          </g>
+        </svg>
+        <span class="brand-subtitle">AESTHETICS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Before &amp; After</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-outline button-small header-cta" href="#booking">Book Consultation<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.45"/></svg></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#services">Treatments</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Patient reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-dark" href="#booking">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-shadow" viewBox="0 0 750 600" fill="currentColor" aria-hidden="true">
+        <path d="M-30 617C59 416 245 186 570 67 275 197 96 427 2 623Z"/>
+        <path d="M67 494Q4 291 34 42Q93 256 67 494ZM106 426Q71 185 163 2Q145 177 106 426ZM167 355Q185 130 321 0Q253 121 167 355ZM234 287Q297 98 476 10Q340 98 234 287ZM314 219Q438 67 634 48Q441 111 314 219ZM100 440Q313 385 625 479Q358 449 100 440ZM154 371Q386 274 720 368Q452 345 154 371ZM222 299Q461 186 753 237Q516 241 222 299ZM304 227Q512 109 743 136Q519 160 304 227ZM47 535Q238 509 433 610Q200 566 47 535Z"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Luxury Medical Spa · Miami, FL</p>
+        <h1 id="hero-title">Beauty,<br><em>refined.</em></h1>
+        <p class="hero-intro">Physician-led injectables and skin treatments tailored to your features for subtle, natural-looking results.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#booking">
+            Book Consultation
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <a class="hero-explore" href="#services" aria-label="Explore treatments">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Explore treatments</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media photo-frame">
+          <svg class="portrait-fallback" viewBox="0 0 800 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="auraSun"><stop stop-color="#ffefd2"/><stop offset="1" stop-color="#efd1a4"/></radialGradient></defs>
+            <circle cx="477" cy="356" r="280" fill="url(#auraSun)"/>
+            <circle cx="477" cy="356" r="302" fill="none" stroke="#fff4de" stroke-width="1.5"/>
+            <g fill="none" stroke="#745039" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M189 829Q277 706 438 674C468 665 473 627 471 588 393 627 347 605 334 561L310 520Q301 510 319 500L325 495Q303 490 309 478L321 462 285 452Q267 443 286 423Q342 355 334 310C306 155 456 119 563 159Q677 218 650 372Q631 480 589 527Q557 586 620 670L818 749"/>
+              <path d="M330 328Q371 294 419 322M332 358Q360 379 399 351M335 356l-10-7m19 11-5-12m17 14-2-10M310 480Q341 474 367 489Q338 487 321 495M318 508Q344 511 361 497M471 588Q522 564 545 525M549 386Q579 329 603 379Q609 421 568 447M489 209C529 319 646 270 654 399M612 229Q696 199 703 295Q710 345 652 371"/>
+            </g>
+          </svg>
+          <img src="https://unsplash.com" alt="Close-up beauty portrait of a woman in soft natural light" width="1660" height="1780" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <svg class="hero-seal" viewBox="0 0 168 168" role="img" aria-label="Aura Aesthetics, Brickell, Miami">
+          <defs>
+            <path id="sealTop" d="M22 84a62 62 0 0 1 124 0"/>
+            <path id="sealBottom" d="M14 84a70 70 0 0 0 140 0"/>
+          </defs>
+          <circle cx="84" cy="84" r="80" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <circle cx="84" cy="84" r="53" stroke="currentColor" stroke-width="0.65" fill="none"/>
+          <text><textPath href="#sealTop" startOffset="50%" text-anchor="middle">AURA AESTHETICS</textPath></text>
+          <text><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">BRICKELL · MIAMI</textPath></text>
+          <g fill="currentColor">
+            <path d="M17 78q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6m134 0q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+            <path d="M49 115h17v-1h-8l26-63 24 63h-9v1h23v-1h-7L86 44h-2l-28 70h-7z"/>
